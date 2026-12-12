@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Secrets: a new critical rule `secret.azure-storage-key` reports the account key in an Azure
+  Storage connection string (`AccountKey=` followed by 86 base64 characters and `==`), which gives
+  full read and write access to every blob, queue and table in the account. The key is masked in
+  the snippet. The public Azurite emulator key, `UseDevelopmentStorage=true` and a too-short value
+  stay quiet (#415 by @emreocell).
 - SQL: `code.sql-plaintext-password` now also reports `IDENTIFIED WITH <plugin> BY '...'`, with the plugin
   name quoted or not, like `caching_sha2_password` or `mysql_native_password`. `IDENTIFIED WITH auth_socket`
   and `AS '...'` LDAP names stay quiet (#445 by @jay23606).

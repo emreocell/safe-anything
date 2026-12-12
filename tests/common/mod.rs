@@ -184,6 +184,14 @@ pub fn fake(name: &str) -> String {
         "databricks" => ["da", "pi", &body(32, HEX)].concat(),
         "databricks-suffix" => ["da", "pi", &body(32, HEX), "-2"].concat(),
         "databricks-upper" => ["da", "pi", &body(32, HEX).to_uppercase()].concat(),
+        "azure-storage" => [&body(43, MIXED), "/", &body(42, KEY_BODY), "=="].concat(),
+        // The public key of Azurite, the local Azure Storage emulator.
+        "azure-storage-azurite" => [
+            "Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4",
+            "I6tq/K1SZFPTOtr/KBHBeksoGMGw==",
+        ]
+        .concat(),
+        "azure-storage-short" => [&body(40, MIXED), "=="].concat(),
         "age" => ["AGE-SECRET-", "KEY-1", &body(58, BECH32)].concat(),
         // `B` is not in the Bech32 alphabet.
         "age-not-bech32" => ["AGE-SECRET-", "KEY-1", &body(57, BECH32), "B"].concat(),

@@ -281,11 +281,18 @@ const AWS_SECRET_KEY: &str = concat!(
     r#"[ \t]{0,8}["'`]?([A-Za-z0-9/+]{40})"#,
 );
 
+/// The account key of Azurite, the local Azure Storage emulator. Microsoft publishes it in the
+/// Azurite docs and every install uses the same one, so it gives access to nothing.
+const AZURITE_ACCOUNT_KEY: &str = concat!(
+    "Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4",
+    "I6tq/K1SZFPTOtr/KBHBeksoGMGw=="
+);
+
 /// Whether a matched value can be a secret for the rule. `secret.aws-secret-key` has no prefix so
 /// its value and following character are checked here; `secret.dockerhub-token`,
 /// `secret.sendgrid-key` and `secret.vault-token` check their trailing boundary here instead of
 /// consuming a trailing character in the regex so adjacent tokens separated by `\n` both match and
-/// redact.
+/// redact. `secret.azure-storage-key` leaves out the public Azurite emulator key here.
 pub fn plausible(id: &str, value: Option<&str>, after: &str) -> bool {
     match id {
         "secret.aws-secret-key" => {
@@ -298,6 +305,10 @@ pub fn plausible(id: &str, value: Option<&str>, after: &str) -> bool {
         | "secret.heroku-key"
         | "secret.flyio-token" => {
             !after.starts_with(|c: char| c.is_ascii_alphanumeric() || "_-".contains(c))
+        }
+        "secret.azure-storage-key" => {
+            value.is_some_and(|v| v != AZURITE_ACCOUNT_KEY)
+                && !after.starts_with(|c: char| c.is_ascii_alphanumeric() || "/+=".contains(c))
         }
         "secret.github-token" => {
             !after.starts_with(|c: char| c.is_ascii_alphanumeric() || c == '_')
@@ -581,6 +592,12 @@ pub static RULES: &[Rule] = &[
         "A Databricks personal access token is written in the file."
     ),
     secret!(
+        "secret.azure-storage-key",
+        Critical,
+        r"\bAccountKey=([A-Za-z0-9+/]{86}==)",
+        "An Azure Storage account key is written in the file."
+    ),
+    secret!(
         "secret.twilio-api-key",
         Critical,
         r"\bSK[0-9a-f]{32}\b",
@@ -770,7 +787,7 @@ pub static RULES: &[Rule] = &[
 
 #[cfg(test)]
 mod tests {
-    use super::plausible_aws_secret;
+    use super::{AZURITE_ACCOUNT_KEY, plausible_aws_secret};
     use crate::rules::{FileInfo, check};
 
     #[test]
@@ -1522,5 +1539,36 @@ mod tests {
         let short = ["hv", "s.", &body.repeat(3)[..89]].concat();
         let under = format!(r#"{{"note":"{short}"}}"#);
         assert!(hits(&under).is_empty(), "false positive on {under}");
+    }
+
+    #[test]
+    fn azure_storage_key_is_masked_and_skips_the_azurite_key() {
+        let body = "Q7mZ2xK9pL4vR8tN3wB6yH1cF5jD0sG/";
+        let key = [&body.repeat(3)[..86], "=="].concat();
+        let hits = |src: &str| -> Vec<_> {
+            check(&FileInfo::new("appsettings.json"), src, false)
+                .into_iter()
+                .filter(|f| f.rule == "secret.azure-storage-key")
+                .collect()
+        };
+        let conn = format!(
+            r#"{{"Storage": "DefaultEndpointsProtocol=https;AccountName=myapp;AccountKey={key};EndpointSuffix=core.windows.net"}}"#
+        );
+        let found = hits(&conn);
+        assert_eq!(found.len(), 1, "expected a finding in {conn} => {found:#?}");
+        assert!(
+            !found[0].snippet.contains(&key),
+            "leaked the key in snippet: {}",
+            found[0].snippet
+        );
+        let azurite = format!(
+            r#"{{"Azurite": "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey={AZURITE_ACCOUNT_KEY};"}}"#
+        );
+        assert!(hits(&azurite).is_empty(), "false positive on {azurite}");
+        let short = [&body.repeat(2)[..40], "=="].concat();
+        let short = format!(r#"{{"Storage": "AccountKey={short};"}}"#);
+        assert!(hits(&short).is_empty(), "false positive on {short}");
+        let longer = format!(r#"{{"Storage": "AccountKey={key}A"}}"#);
+        assert!(hits(&longer).is_empty(), "false positive on {longer}");
     }
 }
