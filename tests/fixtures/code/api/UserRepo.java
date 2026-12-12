@@ -15,3 +15,5 @@ new ProcessBuilder("sh", "-c", "echo " + host).start();
 new ProcessBuilder("git", "status").start();
 Runtime.getRuntime().exec(args, argsEnv);
 Runtime.getRuntime().exec("git status", argsEnv);
+MessageDigest lower = MessageDigest.getInstance("md5");
+MessageDigest sha256 = MessageDigest.getInstance("SHA-256");

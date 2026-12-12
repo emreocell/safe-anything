@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Code: `code.weak-hash` now reads the algorithm name in `createHash(...)` and
+  `MessageDigest.getInstance(...)` in any case, and takes `sha-1` too, like `createHash("MD5")`,
+  `createHash("sha-1")` and `MessageDigest.getInstance("md5")`. `createHash("sha256")` and
+  `MessageDigest.getInstance("SHA-256")` stay quiet (#411 by @emreocell).
 - SQL: `code.sql-plaintext-password` now also reports `IDENTIFIED WITH <plugin> BY '...'`, with the plugin
   name quoted or not, like `caching_sha2_password` or `mysql_native_password`. `IDENTIFIED WITH auth_socket`
   and `AS '...'` LDAP names stay quiet (#445 by @jay23606).
