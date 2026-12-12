@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Code: `code.path-traversal` now also reports a request value inside a `path.join(...)` or
+  `path.resolve(...)` that is the first argument of `sendFile`, `readFile` and the others, like
+  `res.sendFile(path.join(__dirname, req.query.name))`. The `root:` option, a join of fixed parts and
+  a value passed through `path.basename()` stay quiet (#412 by @emreocell).
 - Config: `config.docker-secret-env` now also reports `ENV` and `ARG` names with `PASSWD`, or with
   `PASS` or `PWD` as the last part, like `DB_PASS`, `MYSQL_ROOT_PASSWD` and `ADMIN_PWD`.
   `PASSENGER_APP_ENV` and a reference like `ENV DB_PASS=$DB_PASS` stay quiet (#430 by @hemanthexe).
