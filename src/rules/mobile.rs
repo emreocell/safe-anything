@@ -19,6 +19,11 @@ fn net_config(f: &FileInfo) -> bool {
 fn android_code(f: &FileInfo) -> bool {
     f.ext_in(&["java", "kt"])
 }
+/// Kotlin and Java, and the JavaScript and TypeScript of a React Native app, whose
+/// `react-native-webview` takes the same Android WebView settings as props.
+fn android_or_react_native_code(f: &FileInfo) -> bool {
+    f.ext_in(&["java", "kt", "js", "jsx", "ts", "tsx"])
+}
 fn plist(f: &FileInfo) -> bool {
     f.ext == "plist"
 }
@@ -90,8 +95,8 @@ pub static RULES: &[Rule] = &[
     rule!(
         "mobile.webview-file-access",
         High,
-        android_code,
-        r"setAllow(?:Universal|File)AccessFromFileURLs\s*\(\s*true|\ballow(?:Universal|File)AccessFromFileURLs\s*=\s*true\b",
+        android_or_react_native_code,
+        r"setAllow(?:Universal|File)AccessFromFileURLs\s*\(\s*true|\ballow(?:Universal|File)AccessFromFileURLs\s*=\s*(?:true\b|\{\s*true\s*\})|(?:(?m:^)|[ \t])allow(?:Universal|File)AccessFromFileURLs(?:\s*/?>|\s+(?:\{\.\.\.|[A-Za-z_][\w-]*[ \t]*(?:=[^=]|/?>|\r?\n)))",
         None,
         "A WebView lets file:// pages read other files and origins.",
         "Leave these settings false (the default)."

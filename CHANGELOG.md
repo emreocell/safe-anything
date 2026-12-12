@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Mobile: `mobile.webview-file-access` now also reads React Native code (`.js`, `.jsx`, `.ts`,
+  `.tsx`) and reports the `react-native-webview` props `allowFileAccessFromFileURLs={true}` and
+  `allowUniversalAccessFromFileURLs={true}`, and the bare prop, which means `true`. `={false}` and a
+  plain variable like `const allowFileAccessFromFileURLs = false;` stay quiet (#436 by @emreocell).
 - SQL: `code.sql-plaintext-password` now also reports `IDENTIFIED WITH <plugin> BY '...'`, with the plugin
   name quoted or not, like `caching_sha2_password` or `mysql_native_password`. `IDENTIFIED WITH auth_socket`
   and `AS '...'` LDAP names stay quiet (#445 by @jay23606).

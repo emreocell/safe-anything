@@ -14,3 +14,5 @@ ios/App/Info.plist:10 mobile.ios-ats-disabled
 lib/storage.dart:1 mobile.insecure-storage
 src/session.ts:1 mobile.insecure-storage
 src/session.ts:2 mobile.insecure-storage
+src/Viewer.tsx:6 mobile.webview-file-access
+src/Viewer.tsx:7 mobile.webview-file-access

@@ -432,6 +432,16 @@ fn mobile_gaps_are_detected() {
             "mobile.webview-file-access",
         ),
         (
+            "Viewer.tsx",
+            "<WebView\n  allowFileAccessFromFileURLs={true}\n/>\n",
+            "mobile.webview-file-access",
+        ),
+        (
+            "Viewer.tsx",
+            "<WebView source={src} allowUniversalAccessFromFileURLs />\n",
+            "mobile.webview-file-access",
+        ),
+        (
             manifest,
             "<application android:debuggable='true'>\n",
             "mobile.android-debuggable",
@@ -510,6 +520,11 @@ fn mobile_false_positive_guards() {
             "Info.plist",
             "<key>NSAllowsArbitraryLoads</key>\n<false/>\n",
             "mobile.ios-ats-disabled",
+        ),
+        (
+            "Viewer.tsx",
+            "<WebView allowUniversalAccessFromFileURLs={false} />\nconst allowFileAccessFromFileURLs = false;\n",
+            "mobile.webview-file-access",
         ),
     ] {
         let s = scan(&[(name, src)]);
