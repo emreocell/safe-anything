@@ -42,3 +42,9 @@ services:
   split-text:
     command: "echo
       {pid: host}"
+  sock-flow:
+    image: portainer/agent:2.21.4
+    volumes: ["/var/run/docker.sock:/var/run/docker.sock", ./config:/config]
+  # sock-flow-old: { volumes: ["/var/run/docker.sock:/var/run/docker.sock"] }
+  data-flow:
+    volumes: ["./data:/data", "./run/docker.sock.md:/docs/sock.md"]

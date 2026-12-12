@@ -496,11 +496,12 @@ pub static RULES: &[Rule] = &[
         High,
         yaml,
         // The host side of the mount has to be the socket: a Compose short volume
-        // (`- /var/run/docker.sock:/var/run/docker.sock:ro`, also with a `${VAR:-default}`), a
+        // (`- /var/run/docker.sock:/var/run/docker.sock:ro`, also with a `${VAR:-default}`, or
+        // right after the `[` or a `,` of a flow list on a line that is not commented out), a
         // Compose long volume `source:`, or a Kubernetes `hostPath` `path:`. The container side
         // (`target:`, `mountPath:`) is left out, so each mount is reported once. Docker, containerd
         // and Podman sockets all hand over the host.
-        r#"(?m)(?:^[ \t]*-[ \t]+["']?(?:(?:/var)?/run/(?:docker\.sock|containerd/containerd\.sock|podman/podman\.sock)|\$\{\w+:?-(?:/var)?/run/(?:docker\.sock|containerd/containerd\.sock|podman/podman\.sock)\})["']?[ \t]*:|(?:^[ \t]*(?:-[ \t]+)?|[{,][ \t]*)["']?(?:source|path)["']?[ \t]*:[ \t]*["']?(?:/var)?/run/(?:docker\.sock|containerd/containerd\.sock|podman/podman\.sock)["']?[ \t]*(?:[,}#]|\r?$))"#,
+        r#"(?m)(?:(?:^[ \t]*-[ \t]+|^[^#\r\n]*[\[,][ \t]*)["']?(?:(?:/var)?/run/(?:docker\.sock|containerd/containerd\.sock|podman/podman\.sock)|\$\{\w+:?-(?:/var)?/run/(?:docker\.sock|containerd/containerd\.sock|podman/podman\.sock)\})["']?[ \t]*:|(?:^[ \t]*(?:-[ \t]+)?|[{,][ \t]*)["']?(?:source|path)["']?[ \t]*:[ \t]*["']?(?:/var)?/run/(?:docker\.sock|containerd/containerd\.sock|podman/podman\.sock)["']?[ \t]*(?:[,}#]|\r?$))"#,
         None,
         "The host's container socket is mounted into a container, which gives it root on the host (read-only does not limit the API).",
         "Remove the socket mount. If a tool needs the API, use a socket proxy that allows only the calls it needs, or rootless mode."

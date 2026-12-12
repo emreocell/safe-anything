@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Config: `config.docker-socket-mount` now also reports a Compose short volume in a flow list, like
+  `volumes: ["/var/run/docker.sock:/var/run/docker.sock"]` or
+  `volumes: [/var/run/docker.sock:/var/run/docker.sock:ro, ./config:/config]`. Other paths such as
+  `./run/docker.sock.md` and a commented-out line stay quiet (#431 by @emreocell).
 - SQL: `code.sql-plaintext-password` now also reports `IDENTIFIED WITH <plugin> BY '...'`, with the plugin
   name quoted or not, like `caching_sha2_password` or `mysql_native_password`. `IDENTIFIED WITH auth_socket`
   and `AS '...'` LDAP names stay quiet (#445 by @jay23606).
