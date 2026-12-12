@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Code: `code.weak-cipher` now also reports Java's `Cipher.getInstance("AES")`, which is
+  `AES/ECB/PKCS5Padding` by default, and Python `cryptography`'s `modes.ECB()`.
+  `Cipher.getInstance("AES/GCM/NoPadding")` and `modes.GCM(iv)` stay quiet (#410 by @emreocell).
 - SQL: `code.sql-plaintext-password` now also reports `IDENTIFIED WITH <plugin> BY '...'`, with the plugin
   name quoted or not, like `caching_sha2_password` or `mysql_native_password`. `IDENTIFIED WITH auth_socket`
   and `AS '...'` LDAP names stay quiet (#445 by @jay23606).
