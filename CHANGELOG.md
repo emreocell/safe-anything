@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Code: `code.tls-verify-off` now also reports .NET's `ServerCertificateCustomValidationCallback`
+  set to a callback that returns `true`, and any use of
+  `HttpClientHandler.DangerousAcceptAnyServerCertificateValidator`. A callback that checks the
+  `SslPolicyErrors` stays quiet (#409 by @emreocell).
 - Config: `config.docker-secret-env` now also reports `ENV` and `ARG` names with `PASSWD`, or with
   `PASS` or `PWD` as the last part, like `DB_PASS`, `MYSQL_ROOT_PASSWD` and `ADMIN_PWD`.
   `PASSENGER_APP_ENV` and a reference like `ENV DB_PASS=$DB_PASS` stay quiet (#430 by @hemanthexe).
