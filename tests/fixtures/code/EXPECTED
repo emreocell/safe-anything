@@ -8,7 +8,7 @@ api/UserRepo.java:1 code.sql-injection
 api/UserRepo.java:3 code.command-injection
 api/UserRepo.java:4 code.unsafe-deserialization
 api/UserRepo.java:5 code.weak-hash
-api/UserRepo.java:18 code.weak-hash
+api/UserRepo.java:20 code.weak-hash
 api/UserRepo.java:6 code.weak-cipher
 api/UserRepo.java:7 code.sql-injection
 api/Servlet.java:1 code.insecure-random
@@ -17,6 +17,7 @@ api/Session.java:2 code.insecure-random
 api/UserRepo.java:10 code.insecure-cookie
 api/UserRepo.java:14 code.command-injection
 api/UserRepo.java:16 code.command-injection
+api/UserRepo.java:18 code.weak-cipher
 api/Users.cs:1 code.sql-injection
 api/Users.cs:2 code.sql-injection
 api/Users.cs:3 code.unsafe-deserialization
@@ -312,6 +313,7 @@ web/app.js:88 code.cors-wildcard
 web/app.js:90 code.cors-wildcard
 api/views.py:84 code.cors-wildcard
 api/views.py:85 code.cors-wildcard
+api/views.py:87 code.weak-cipher
 web/app.js:92 code.xss-reflected
 web/app.js:93 code.xss-reflected
 web/app.js:94 code.xss-reflected
