@@ -902,7 +902,7 @@ pub static RULES: &[Rule] = &[
         "code.weak-hash",
         Low,
         code,
-        r#"createHash\(\s*['"](?:md5|sha1)['"]|hashlib\.(?:md5|sha1)\(|hashlib\.new\s*\(\s*['"](?i:md5|sha1)['"]|\b(?:md5|sha1)\.New\(\)|MessageDigest\.getInstance\(\s*"(?:MD5|SHA-?1)"|\b(?:md5|sha1)\s*\(\s*\$\w*(?:pass|pwd)|\b(?:md5|sha1)\.Sum\s*\(|\b(?:MD5|SHA1)(?:CryptoServiceProvider|Managed)?\.Create\s*\(|new\s+(?:[\w.]+\.)?(?:MD5|SHA1)(?:CryptoServiceProvider|Managed)\s*\(|\bDigest::(?:MD5|SHA1)\b"#,
+        r#"createHash\(\s*['"](?i:md5|sha-?1)['"]|hashlib\.(?:md5|sha1)\(|hashlib\.new\s*\(\s*['"](?i:md5|sha1)['"]|\b(?:md5|sha1)\.New\(\)|MessageDigest\.getInstance\(\s*"(?i:md5|sha-?1)"|\b(?:md5|sha1)\s*\(\s*\$\w*(?:pass|pwd)|\b(?:md5|sha1)\.Sum\s*\(|\b(?:MD5|SHA1)(?:CryptoServiceProvider|Managed)?\.Create\s*\(|new\s+(?:[\w.]+\.)?(?:MD5|SHA1)(?:CryptoServiceProvider|Managed)\s*\(|\bDigest::(?:MD5|SHA1)\b"#,
         Some(r"usedforsecurity\s*=\s*False\b"),
         "MD5 and SHA-1 are broken for security use (collisions; too fast for passwords).",
         "Use SHA-256 or better for integrity, and bcrypt, scrypt or Argon2 for passwords. Ignore if this is a non-security checksum."
@@ -911,7 +911,7 @@ pub static RULES: &[Rule] = &[
         "code.weak-cipher",
         Medium,
         code,
-        r#"Cipher\.getInstance\(\s*"(?:DES|RC4|DESede|[^"]*/ECB/)|\bDES\.new\(|\bARC4\.new\(|\bMODE_ECB\b|createCipheriv\(\s*['"](?:des|rc4|aes-\d+-ecb)"#,
+        r#"Cipher\.getInstance\(\s*"(?:DES|RC4|DESede|AES"|[^"]*/ECB/)|\bDES\.new\(|\bARC4\.new\(|\bMODE_ECB\b|\bmodes\.ECB\s*\(|createCipheriv\(\s*['"](?:des|rc4|aes-\d+-ecb)"#,
         None,
         "A weak cipher or ECB mode is used; ECB leaks patterns and DES/RC4 are broken.",
         "Use AES-GCM or ChaCha20-Poly1305 with a random nonce."
@@ -1194,7 +1194,7 @@ pub static RULES: &[Rule] = &[
         "code.sql-plaintext-password",
         Medium,
         sql,
-        r"(?i)\bIDENTIFIED\s+BY\s+'([^']+)'|\bWITH\s+PASSWORD\s+'([^']+)'|\bCREATE\s+(?:USER|ROLE)\b[^;]*\bPASSWORD\s+'([^']+)'",
+        r"(?i)\bIDENTIFIED\s+(?:WITH\s+(?:'[^']*'|\w+)\s+)?BY\s+'([^']+)'|\bWITH\s+PASSWORD\s+'([^']+)'|\bCREATE\s+(?:USER|ROLE)\b[^;]*\bPASSWORD\s+'([^']+)'",
         None,
         "A database password is written in a SQL file.",
         "Create users with passwords passed in at deploy time, not stored in migrations."

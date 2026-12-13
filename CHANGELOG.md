@@ -5,6 +5,28 @@
 - Code: `code.unsafe-deserialization` now also reports Python's `dill.load(s)`, `cloudpickle.load(s)`,
   `jsonpickle.decode` and `pickle.Unpickler(...)`, which run code from the data like `pickle.load`.
   `dill.dumps`, `jsonpickle.encode` and `json.loads` stay quiet (#433 by @emreocell).
+- Code: `code.weak-hash` now reads the algorithm name in `createHash(...)` and
+  `MessageDigest.getInstance(...)` in any case, and takes `sha-1` too, like `createHash("MD5")`,
+  `createHash("sha-1")` and `MessageDigest.getInstance("md5")`. `createHash("sha256")` and
+  `MessageDigest.getInstance("SHA-256")` stay quiet (#411 by @emreocell).
+- Code: `code.weak-cipher` now also reports Java's `Cipher.getInstance("AES")`, which is
+  `AES/ECB/PKCS5Padding` by default, and Python `cryptography`'s `modes.ECB()`.
+  `Cipher.getInstance("AES/GCM/NoPadding")` and `modes.GCM(iv)` stay quiet (#410 by @emreocell).
+- Config: `config.weak-tls-version` now reports an Apache `SSLProtocol all` that names no version,
+  written plain, as `+all` or quoted, since it turns TLS 1.0 and 1.1 on. `-all +TLSv1.2 +TLSv1.3`,
+  `all -SSLv3 -TLSv1 -TLSv1.1` and a commented-out line stay quiet (#444 by @hemanthexe).
+- SQL: `code.sql-plaintext-password` now also reports `IDENTIFIED WITH <plugin> BY '...'`, with the plugin
+  name quoted or not, like `caching_sha2_password` or `mysql_native_password`. `IDENTIFIED WITH auth_socket`
+  and `AS '...'` LDAP names stay quiet (#445 by @jay23606).
+- Secrets: `secret.discord-webhook` now also reports webhook URLs from the PTB and Canary clients
+  (`ptb.discord.com`, `canary.discord.com`) and the versioned API path (`/api/v10/webhooks/`). The
+  id and token are masked the same way, and a short look-alike stays quiet (#414 by @MentalOfCrow).
+- Secrets: `secret.gitlab-token` now also reports GitLab runner authentication tokens (`glrt-`), the
+  token a runner registered with the GitLab 16 flow keeps in its `config.toml`. A short value like
+  `glrt-short` stays quiet (#413 by @MentalOfCrow).
+- Secrets: `secret.slack-token` now reports a token right after an escaped newline, tab or carriage
+  return in a quoted string, like `"alerts:\nxoxb-..."` in JSON. The `\n` stays out of the reported
+  value, and `xoxb-short` stays quiet (#442 by @hemanthexe).
 - Config: `config.docker-secret-env` now also reports `ENV` and `ARG` names with `PASSWD`, or with
   `PASS` or `PWD` as the last part, like `DB_PASS`, `MYSQL_ROOT_PASSWD` and `ADMIN_PWD`.
   `PASSENGER_APP_ENV` and a reference like `ENV DB_PASS=$DB_PASS` stay quiet (#430 by @hemanthexe).
