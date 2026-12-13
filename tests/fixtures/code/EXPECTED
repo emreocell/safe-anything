@@ -8,6 +8,7 @@ api/UserRepo.java:1 code.sql-injection
 api/UserRepo.java:3 code.command-injection
 api/UserRepo.java:4 code.unsafe-deserialization
 api/UserRepo.java:5 code.weak-hash
+api/UserRepo.java:20 code.weak-hash
 api/UserRepo.java:6 code.weak-cipher
 api/UserRepo.java:7 code.sql-injection
 api/Servlet.java:1 code.insecure-random
@@ -16,6 +17,7 @@ api/Session.java:2 code.insecure-random
 api/UserRepo.java:10 code.insecure-cookie
 api/UserRepo.java:14 code.command-injection
 api/UserRepo.java:16 code.command-injection
+api/UserRepo.java:18 code.weak-cipher
 api/Users.cs:1 code.sql-injection
 api/Users.cs:2 code.sql-injection
 api/Users.cs:3 code.unsafe-deserialization
@@ -92,6 +94,7 @@ api/views.py:7 code.command-injection
 api/views.py:9 code.unsafe-deserialization
 db/migrate.sql:1 code.sql-grant-all
 db/migrate.sql:2 code.sql-plaintext-password
+db/migrate.sql:4 code.sql-plaintext-password
 web/App.tsx:1 code.xss-dangerously-set-inner-html
 web/app.js:1 code.xss-inner-html
 web/app.js:13 code.command-injection
@@ -100,10 +103,14 @@ web/app.js:16 code.sql-injection
 web/app.js:17 code.sql-injection
 web/app.js:19 code.sql-injection
 web/app.js:20 code.path-traversal
+web/app.js:106 code.path-traversal
+web/app.js:107 code.path-traversal
 web/app.js:21 code.ssrf
 web/app.js:23 code.tls-verify-off
 web/app.js:24 code.tls-verify-off
 web/app.js:25 code.weak-hash
+web/app.js:103 code.weak-hash
+web/app.js:104 code.weak-hash
 web/app.js:27 code.insecure-cookie
 web/app.js:28 code.jwt-none
 web/app.js:29 code.cors-wildcard
@@ -310,6 +317,11 @@ web/app.js:88 code.cors-wildcard
 web/app.js:90 code.cors-wildcard
 api/views.py:84 code.cors-wildcard
 api/views.py:85 code.cors-wildcard
+api/views.py:87 code.weak-cipher
+api/views.py:89 code.unsafe-deserialization
+api/views.py:90 code.unsafe-deserialization
+api/views.py:91 code.unsafe-deserialization
+api/views.py:92 code.unsafe-deserialization
 web/app.js:92 code.xss-reflected
 web/app.js:93 code.xss-reflected
 web/app.js:94 code.xss-reflected
